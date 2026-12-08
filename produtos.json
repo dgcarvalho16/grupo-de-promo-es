@@ -1,0 +1,23 @@
+[
+  {
+    "nome": "Fone Bluetooth XYZ",
+    "descricao": "Bateria de até 30 horas, cancelamento de ruído e microfone embutido. Ótimo para treino e para o dia a dia.",
+    "preco_antigo": 199.90,
+    "preco_novo": 119.90,
+    "link": "https://exemplo.com/produto-1"
+  },
+  {
+    "nome": "Mouse Gamer RGB",
+    "descricao": "Sensor de 6400 DPI, 6 botões programáveis e iluminação RGB. Confortável para jogar por horas.",
+    "preco_antigo": 129.90,
+    "preco_novo": 79.90,
+    "link": "https://exemplo.com/produto-2"
+  },
+  {
+    "nome": "Garrafa Térmica 1L",
+    "descricao": "Mantém a bebida gelada por até 24 horas ou quente por até 12. Aço inoxidável e tampa antivazamento.",
+    "preco_antigo": 89.90,
+    "preco_novo": 59.90,
+    "link": "https://exemplo.com/produto-3"
+  }
+]
