@@ -3,8 +3,19 @@ import os
 import time
 import requests
 
-TOKEN = os.getenv("9269673380:AAE5kNCGssphl05j_f__Racf3fIZ9OVdnus")
-CHAT_ID = os.getenv("@promocoesdaniel1")
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TOKEN = os.getenv("9269673380:AAHofjAZFPnw66vHC3VL1SEDkHxKBSVCu_s")
+CHAT_ID = os.getenv("promocoesdaniel1")
+
+if not TOKEN:
+    raise RuntimeError("TELEGRAM_TOKEN não encontrado. Confira o arquivo .env")
+
+if not CHAT_ID:
+    raise RuntimeError("CHAT_ID não encontrado. Confira o arquivo .env")
 
 
 def enviar_mensagem(texto):
