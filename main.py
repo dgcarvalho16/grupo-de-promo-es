@@ -1,5 +1,4 @@
 import json
-import os
 import time
 import requests
 
@@ -10,7 +9,6 @@ load_dotenv()
 
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
-
 if not TOKEN:
     raise RuntimeError("TELEGRAM_TOKEN não encontrado. Confira o arquivo .env")
 
