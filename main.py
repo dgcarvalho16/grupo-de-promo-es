@@ -8,8 +8,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-TOKEN = os.getenv("9269673380:AAHofjAZFPnw66vHC3VL1SEDkHxKBSVCu_s")
-CHAT_ID = os.getenv("promocoesdaniel1")
+TOKEN = os.getenv("TELEGRAM_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
 
 if not TOKEN:
     raise RuntimeError("TELEGRAM_TOKEN não encontrado. Confira o arquivo .env")
