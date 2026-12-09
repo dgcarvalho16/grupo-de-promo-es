@@ -15,6 +15,8 @@ if not TOKEN:
 if not CHAT_ID:
     raise RuntimeError("CHAT_ID não encontrado. Confira o arquivo .env")
 
+ARQUIVO_ENVIADOS = "enviados.json"
+
 
 def enviar_mensagem(texto):
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
@@ -34,6 +36,18 @@ def carregar_produtos():
         return json.load(arquivo)
 
 
+def carregar_enviados():
+    if not os.path.exists(ARQUIVO_ENVIADOS):
+        return []
+    with open(ARQUIVO_ENVIADOS, "r", encoding="utf-8") as arquivo:
+        return json.load(arquivo)
+
+
+def salvar_enviados(enviados):
+    with open(ARQUIVO_ENVIADOS, "w", encoding="utf-8") as arquivo:
+        json.dump(enviados, arquivo, ensure_ascii=False, indent=2)
+
+
 def montar_mensagem(produto):
     antigo = produto["preco_antigo"]
     novo = produto["preco_novo"]
@@ -50,9 +64,18 @@ def montar_mensagem(produto):
 
 def main():
     produtos = carregar_produtos()
-    for produto in produtos:
+    enviados = carregar_enviados()
+
+    novos = [p for p in produtos if p["link"] not in enviados]
+    if not novos:
+        print("Nenhum produto novo para enviar.")
+        return
+
+    for produto in novos:
         mensagem = montar_mensagem(produto)
         if enviar_mensagem(mensagem):
+            enviados.append(produto["link"])
+            salvar_enviados(enviados)
             print("Enviado:", produto["nome"])
         time.sleep(3)
 
